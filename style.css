@@ -1,0 +1,163 @@
+     * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* faqat vizual tozalik */
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+            transition: background-image 0.5s ease-in-out, background-color 0.3s;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            /* default fon (birinchi rasm) */
+            background-image: url('https://picsum.photos/id/104/1920/1080'); /* tabiat, toza */
+        }
+
+        /* Asosiy karta */
+        .card {
+            background: rgba(20, 20, 30, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 2rem 2.5rem;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            margin: 1.5rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        /* Sarlavha va matn */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFF9E6, #FFE6C7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 0.5rem;
+        }
+
+        .desc {
+            color: #f0f0f0;
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px black;
+        }
+
+        /* Tugma - asosiy element */
+        .btn-change {
+            background: linear-gradient(95deg, #ff9a3c, #ff6a1a);
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .btn-change:hover {
+            transform: scale(1.03);
+            background: linear-gradient(95deg, #ffb347, #ff7e2e);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+        }
+
+        .btn-change:active {
+            transform: scale(0.97);
+        }
+
+        /* style o'zgarishini ko'rsatadigan qo'shimcha panel */
+        .style-badge {
+            margin-top: 2rem;
+            background: rgba(0,0,0,0.5);
+            border-radius: 60px;
+            padding: 8px 18px;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #ffefcf;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s;
+        }
+
+        /* Dinamik class orqali stil o‘zgarishi */
+        .card.style-dark {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,215,0,0.3);
+        }
+
+        .card.style-glass {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .card.style-neon {
+            background: rgba(10, 20, 40, 0.8);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 15px #0ff, 0 0 5px #0ff, 0 0 25px rgba(0,255,255,0.3);
+            border: 1px solid cyan;
+        }
+
+        .card.style-soft {
+            background: rgba(245, 235, 220, 0.85);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+        }
+
+        .card.style-soft h1 {
+            color: #3c2a1f;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #3c2a1f;
+            text-shadow: none;
+        }
+        .card.style-soft .desc {
+            color: #2a241e;
+            text-shadow: none;
+            font-weight: 600;
+        }
+        .card.style-soft .style-badge {
+            background: #e9d9c6;
+            color: #5a3e2b;
+        }
+
+        /* mobil moslashuv */
+        @media (max-width: 550px) {
+            .card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .btn-change {
+                padding: 12px 24px;
+                font-size: 1.2rem;
+            }
+        }
+
+        footer {
+            font-size: 0.7rem;
+            margin-top: 1.2rem;
+            color: #ddd;
+        }
